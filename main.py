@@ -1,10 +1,13 @@
 import os
 import time
+import subprocess
+import sys
 """""
 this is going to be a pain in the ass to remake into python
 """""
 TIME = 0
 DEFAULTMOVETIME = 0
+
 
 def SHELL():
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -23,12 +26,15 @@ def SHELL():
         print("PRESS ENTER TO RETURN TO SHELL")
         hang = input("RSHELL: ")
         SHELL()
-    
+    if option == "info":
+        process = subprocess.Popen([sys.executable, "info.py"])
+        hang = input("RSHELL: ")
 
 def STAGEMODE():
     print("RETURNING TO STAGE")
     print("ONSTAGE")
-    option = input("RSHELL: ")
+    hang = input("END, PRESS ENTER TO RETURN TO SHELL")
+    SHELL()
 
 
 def STARTNIGHTMODE():
@@ -39,8 +45,7 @@ def STARTNIGHTMODE():
     print("STARTING NIGHTMODE")
     print("\033[91mNIGHT MODE IS NOW ON\033[0m")
     print("ENDO IS IN ROOM: ", ROOM)
-  
-    
+
     while True:
         print("\033[91mTIME IS: \033[0m", NIGHTTIME)
         time.sleep(1)
@@ -50,7 +55,7 @@ def STARTNIGHTMODE():
             print("clock is 6AM, returning to stage")
             STAGEMODE()
             break
-        
+
 
 def STARTUP():
     MODE = 0
@@ -62,8 +67,8 @@ def STARTUP():
     print("starting")
     os.system('cls' if os.name == 'nt' else 'clear')
     print("S")
-    
-  
+
     STARTNIGHTMODE()
- 
+
+
 STARTUP()
