@@ -45,6 +45,7 @@ def STARTNIGHTMODE():
     print("STARTING NIGHTMODE")
     print("\033[91mNIGHT MODE IS NOW ON\033[0m")
     print("ENDO IS IN ROOM: ", ROOM)
+    process = subprocess.Popen([sys.executable, "walksim.py"])
 
     while True:
         print("\033[91mTIME IS: \033[0m", NIGHTTIME)
