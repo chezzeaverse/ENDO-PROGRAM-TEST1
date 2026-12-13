@@ -11,6 +11,6 @@ def MOVEMENTOP():
         if ME == RAND:
             # MOVE HERE
             print("I HAVE MOVED!")
-
+            ME += 1
 
 MOVEMENTOP()
