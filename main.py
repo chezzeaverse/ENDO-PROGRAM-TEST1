@@ -7,6 +7,7 @@ this is going to be a pain in the ass to remake into python
 """""
 TIME = 0
 DEFAULTMOVETIME = 0
+NAME = "ENDO"
 
 
 def SHELL():
@@ -15,19 +16,28 @@ def SHELL():
     if option == "debug":
         os.system('cls' if os.name == 'nt' else 'clear')
         print("DEBUG MODE")
-        print("VERSION: 0.1")
+        print("VERSION: 0.2")
+        print("ANIMATRONIC NAME =", NAME)
         print("ASSIGNED ANIMATRONIC: no")
+        
         hang = input("RSHELL: ")
     if option == "help":
         os.system('cls' if os.name == 'nt' else 'clear')
         print("DEBUG - OPENS DEBUG MENU")
         print("RUNFILE ###.py - RUN A FILE DIRECTLY IN SHELL")
+      
         print("START - WILL START NIGHTMODE")
         print("PRESS ENTER TO RETURN TO SHELL")
         hang = input("RSHELL: ")
         SHELL()
     if option == "info":
         process = subprocess.Popen([sys.executable, "info.py"])
+        hang = input("RSHELL: ")
+
+    if option == "runfile":
+        print("WELCOME TO RUN FILE, TYPE THE FILENAME BELLOW!")
+        FILED = input(":")
+        processA = subprocess.Popen([sys.executable, FILED])
         hang = input("RSHELL: ")
 
 def STAGEMODE():
@@ -51,7 +61,7 @@ def STARTNIGHTMODE():
         print("\033[91mTIME IS: \033[0m", NIGHTTIME)
         time.sleep(1)
         NIGHTTIME += 1
-        if NIGHTTIME == 20:
+        if NIGHTTIME == 200:
             print("0 = 0")
             print("clock is 6AM, returning to stage")
             STAGEMODE()
@@ -73,3 +83,4 @@ def STARTUP():
 
 
 STARTUP()
+
