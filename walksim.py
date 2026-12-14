@@ -8,8 +8,6 @@ def MOVEMENTOP():
     while NIGHTT == True:
         time.sleep(1)
         ME += 1
-        print("RAND= ", RAND)
-        print("ME= ", ME)
         if ME == RAND:
             # MOVE HERE
             print("I HAVE MOVED!")
