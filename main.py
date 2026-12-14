@@ -35,7 +35,7 @@ def SHELL():
         hang = input("RSHELL: ")
 
     if option == "runfile":
-        print("WELCOME TO RUN FILE, TYPE THE FILENAME BELLOW!")
+        print("\033[91mWELCOME TO RUNFILE, TYPE THE FILENAME BELOW\033[0m")
         FILED = input(":")
         processA = subprocess.Popen([sys.executable, FILED])
         hang = input("RSHELL: ")
